@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive student result management dashboard built with HTML, CSS and JavaScript.">
+  <title>Student Result Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ResultHub home">
+      <span class="brand-logo">R</span>
+      <span><b>ResultHub</b><small>STUDENT RESULT MANAGEMENT</small></span>
+    </a>
+    <div class="top-label"><span class="online-dot"></span> Academic Dashboard</div>
+  </header>
+
+  <main class="page">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">ACADEMIC OVERVIEW</p>
+        <h1>Student Results</h1>
+        <p class="subtext">Manage student records, marks and academic performance from one place.</p>
+      </div>
+      <button class="btn btn-primary" id="addStudentBtn">＋ Add Student</button>
+    </section>
+
+    <section class="stats-grid" aria-label="Summary statistics">
+      <article class="stat-card"><span class="stat-symbol violet">♙</span><div><span>Total Students</span><strong id="totalStudents">0</strong></div></article>
+      <article class="stat-card"><span class="stat-symbol blue">▤</span><div><span>Results Entered</span><strong id="resultsEntered">0</strong></div></article>
+      <article class="stat-card"><span class="stat-symbol green">↗</span><div><span>Average GPA</span><strong id="averageGpa">0.00</strong></div></article>
+      <article class="stat-card"><span class="stat-symbol amber">★</span><div><span>Pass Rate</span><strong id="passRate">0%</strong></div></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div><h2>Student Records</h2><p class="subtext">View and manage student academic results.</p></div>
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="Search name, ID or class" aria-label="Search students">
+          <select id="classFilter" aria-label="Filter by class"><option value="">All Classes</option></select>
+          <button class="btn btn-light" id="exportBtn">↓ Export CSV</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Student</th><th>Student ID</th><th>Class</th><th>Subjects</th><th>Total</th><th>GPA</th><th>Grade</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="studentTable"><tr><td colspan="9" class="empty">No student records yet. Click “Add Student” to begin.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="panel-footer"><span id="recordCount">0 records</span><button class="link-btn" id="sampleDataBtn">Load sample data</button></div>
+    </section>
+
+    <p class="notice"><b>Important:</b> Data is saved in this browser using Local Storage. Use Export CSV to keep a backup. This demo does not use an online database.</p>
+  </main>
+
+  <dialog id="studentDialog" class="modal">
+    <form id="studentForm">
+      <div class="modal-heading"><div><p class="eyebrow">STUDENT INFORMATION</p><h2 id="formTitle">Add Student</h2></div><button type="button" class="close-btn" id="closeStudentDialog" aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label>Student name<input name="name" required maxlength="70" placeholder="Full name"></label>
+        <label>Student ID<input name="studentId" required maxlength="25" placeholder="e.g. ST-1001"></label>
+        <label>Class / Department<input name="className" required maxlength="40" placeholder="e.g. Class 10 / CST"></label>
+        <label>Academic session<input name="session" maxlength="20" placeholder="e.g. 2026"></label>
+      </div>
+      <div class="subject-heading"><div><h3>Subject Marks</h3><p class="subtext">Enter marks between 0 and 100.</p></div><button type="button" class="btn btn-light btn-small" id="addSubjectBtn">＋ Add Subject</button></div>
+      <div id="subjectsContainer" class="subject-list"></div>
+      <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelStudentDialog">Cancel</button><button type="submit" class="btn btn-primary">Save Student</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="resultDialog" class="modal">
+    <div class="modal-heading"><div><p class="eyebrow">ACADEMIC REPORT</p><h2>Student Result</h2></div><button type="button" class="close-btn" id="closeResultDialog" aria-label="Close">×</button></div>
+    <div id="resultDetails"></div>
+    <div class="modal-actions"><button type="button" class="btn btn-light" id="printResultBtn">Print Result</button><button type="button" class="btn btn-primary" id="doneResultBtn">Done</button></div>
+  </dialog>
+
+  <footer>ResultHub · Student Result Management System</footer>
+  <script src="js/storage.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
